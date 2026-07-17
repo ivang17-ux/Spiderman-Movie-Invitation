@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinema Invitation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#001f54,#004aad,#d90429);
+    position:relative;
+}
+
+/* Animated background */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at center,
+    rgba(255,255,255,.08) 1px,
+    transparent 1px);
+    background-size:30px 30px;
+    animation:move 18s linear infinite;
+}
+
+@keyframes move{
+    from{transform:translateY(0);}
+    to{transform:translateY(30px);}
+}
+
+/* Web decorations */
+.web{
+    position:absolute;
+    width:260px;
+    opacity:.35;
+}
+
+.top-left{
+    top:0;
+    left:0;
+}
+
+.top-right{
+    top:0;
+    right:0;
+    transform:scaleX(-1);
+}
+
+.bottom-left{
+    bottom:0;
+    left:0;
+    transform:rotate(180deg);
+}
+
+.bottom-right{
+    bottom:0;
+    right:0;
+    transform:rotate(180deg) scaleX(-1);
+}
+
+.card{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,.95);
+    border-radius:25px;
+    padding:45px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+    animation:fade .8s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero{
+    font-size:70px;
+}
+
+h1{
+    color:#d90429;
+    margin-top:10px;
+    font-size:42px;
+}
+
+.movie{
+    color:#004aad;
+    font-size:30px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+p{
+    color:#444;
+    font-size:20px;
+    line-height:1.7;
+}
+
+.buttons{
+    margin-top:35px;
+}
+
+button{
+    border:none;
+    padding:15px 35px;
+    margin:10px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+#yes{
+    background:#d90429;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+    background:#004aad;
+    color:white;
+    position:relative;
+}
+
+#reply{
+    margin-top:30px;
+    font-size:28px;
+    color:#d90429;
+    display:none;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Web SVGs -->
+<svg class="web top-left" viewBox="0 0 200 200">
+<path d="M0 0 L200 0 M0 0 L0 200 M0 0 L200 200
+M20 0 A180 180 0 0 1 0 180
+M50 0 A150 150 0 0 1 0 150
+M80 0 A120 120 0 0 1 0 120
+M110 0 A90 90 0 0 1 0 90"
+stroke="white" fill="none" stroke-width="2"/>
+</svg>
+
+<svg class="web top-right" viewBox="0 0 200 200">
+<path d="M0 0 L200 0 M0 0 L0 200 M0 0 L200 200
+M20 0 A180 180 0 0 1 0 180
+M50 0 A150 150 0 0 1 0 150
+M80 0 A120 120 0 0 1 0 120
+M110 0 A90 90 0 0 1 0 90"
+stroke="white" fill="none" stroke-width="2"/>
+</svg>
+
+<svg class="web bottom-left" viewBox="0 0 200 200">
+<path d="M0 0 L200 0 M0 0 L0 200 M0 0 L200 200
+M20 0 A180 180 0 0 1 0 180
+M50 0 A150 150 0 0 1 0 150
+M80 0 A120 120 0 0 1 0 120
+M110 0 A90 90 0 0 1 0 90"
+stroke="white" fill="none" stroke-width="2"/>
+</svg>
+
+<svg class="web bottom-right" viewBox="0 0 200 200">
+<path d="M0 0 L200 0 M0 0 L0 200 M0 0 L200 200
+M20 0 A180 180 0 0 1 0 180
+M50 0 A150 150 0 0 1 0 150
+M80 0 A120 120 0 0 1 0 120
+M110 0 A90 90 0 0 1 0 90"
+stroke="white" fill="none" stroke-width="2"/>
+</svg>
+
+<div class="card">
+
+<div class="hero">🕷️🎬</div>
+
+<h1>Special Invitation</h1>
+
+<div class="movie">
+Spider-Man: Brand New Day
+</div>
+
+<p>
+Hey! 😊<br><br>
+
+I've been looking forward to this movie, and I thought it would be even more fun if we watched it together.
+
+Would you like to go to the cinema with me and watch
+<strong>Spider-Man: Brand New Day</strong>?
+
+No pressure at all—I just think it would be a great day to share together. ❤️
+</p>
+
+<div class="buttons">
+<button id="yes">YES! 🍿</button>
+<button id="no">Maybe 😄</button>
+</div>
+
+<div id="reply">
+🎉 Awesome!<br>
+It's a date! 🍿❤️<br><br>
+Now let's pick the best seats!
+</div>
+
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const reply = document.getElementById("reply");
+
+yes.onclick = () => {
+    reply.style.display = "block";
+    yes.style.display = "none";
+    no.style.display = "none";
+
+    document.body.style.background =
+        "linear-gradient(135deg,#0b1f5f,#d90429,#004aad)";
+};
+
+no.addEventListener("mouseover", () => {
+    no.style.position = "fixed";
+    no.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    no.style.top = Math.random() * (window.innerHeight - 60) + "px";
+});
+</script>
+
+</body>
+</html>
